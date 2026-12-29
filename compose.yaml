@@ -1,0 +1,16 @@
+services:
+  inventario:
+    build: .
+    ports:
+      - "127.0.0.1:5000:5000"
+    environment:
+      DB_PATH: /data/inventario.db
+      SECRET_KEY: ${SECRET_KEY:?Configurar SECRET_KEY}
+      ADMIN_USER: ${ADMIN_USER:?Configurar ADMIN_USER}
+      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:?Configurar ADMIN_PASSWORD_HASH}
+    volumes:
+      - inventario_datos:/data
+    restart: unless-stopped
+
+volumes:
+  inventario_datos:
